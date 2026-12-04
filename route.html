@@ -40,6 +40,12 @@ button[data-status="follow"][aria-pressed=true]{background:#845000;color:#fff;bo
 .receipt-fallback{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;font:inherit;font-size:.85rem;background:#fff;padding:8px}
 .james-copy{width:100%;margin-top:7px;background:#f0f5ff;color:#164b98;border:1px solid #b2c8e6;padding:8px 12px}
 .business-copy-box{margin:12px 0 8px;background:#eef5ff;border:1px solid #a9bfda;border-radius:11px;padding:10px}.receipt .business-copy-label{font-size:.81rem;font-weight:800;color:#173d6e;margin:0 0 7px}.business-copy-text{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;font:inherit;font-size:.88rem;line-height:1.42;margin:0;padding:9px;border:1px solid #d2e0f1;border-radius:7px;background:#fff;color:#15263a}.receipt .business-copy-feedback{font-size:.82rem;margin:6px 0 0}.business-copy-feedback:empty{display:none}
+
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.bottom-bar{position:fixed;inset:auto 0 0;z-index:3;padding:7px 14px calc(7px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line);box-shadow:0 -3px 12px rgba(21,38,58,.07)}
+.bottom-bar-inner{max-width:632px;margin:auto;display:flex;justify-content:center}
+.bottom-bar button{min-width:104px;background:#f0f3f7;color:#455c72;border:1px solid #cdd9e6;padding:7px 14px;cursor:default}
+.bottom-bar button small{display:block;font-size:.66rem;line-height:1.1;font-weight:600}
 </style></head>
 <body><main><header><p class="eyebrow">Friday, Dec 4 · Route guide</p><h1>Today's route</h1><p>Tap Directions to open Apple Maps. Open Business receipt for details you can copy into a text.</p>
 <div class="timing"><span><strong>Before 2 PM:</strong> Bulls Gap · pin is town only</span><span><strong>Around 3 PM:</strong> Baileyton Drug Company · tentative</span></div></header>
@@ -120,7 +126,9 @@ button[data-status="follow"][aria-pressed=true]{background:#845000;color:#fff;bo
 <details><summary>Business receipt</summary><div class="receipt"><div class="receipt-heading"><p class="receipt-brand">DS DIGITAL</p><p class="receipt-label">BUSINESS RESEARCH RECEIPT</p><p class="receipt-date">December 4, 2026</p></div><div class="business-copy-box"><p class="business-copy-label" id="business-copy-17">Business name, owner, and address</p><pre class="business-copy-text" aria-labelledby="business-copy-17" tabindex="0"></pre><button class="james-copy" type="button">Copy to clipboard</button><p class="business-copy-feedback" role="status"></p></div><dl><div><dt>Business</dt><dd>Baileyton Drug Company</dd></div><div><dt>Address</dt><dd>515 Van Hill Rd, Greeneville, TN 37745</dd></div><div><dt>Owner / decision-maker</dt><dd>Dr. Matthew Brandon (Matt) Allen (listed authorized official)</dd></div><div><dt>Business phone</dt><dd>423-528-4258</dd></div><div><dt>Friday hours</dt><dd>9 a.m.–6 p.m.; return around 3 p.m. (tentative)</dd></div><div><dt>Local workforce</dt><dd>Six non-owner staff profiles; eligible headcount unverified.</dd></div><div><dt>Benefits brokerage</dt><dd>Unknown</dd></div><div><dt>Visit result</dt><dd data-receipt-status>Not marked</dd></div></dl><button class="primary receipt-copy" type="button">Copy Receipt</button><p class="receipt-feedback" role="status"></p><pre class="receipt-fallback" tabindex="0" hidden></pre></div><p>Dr Matthew Brandon Allen; six documented nonowner team members; tentative time.</p></details>
 <div class="choices" role="group" aria-label="Visit status"><button type="button" data-status="done" aria-pressed="false"><span aria-hidden="true">✓</span>Visited</button><button type="button" data-status="skip" aria-pressed="false"><span aria-hidden="true">×</span>Skip</button><button type="button" data-status="follow" aria-pressed="false"><span aria-hidden="true">↻</span>Follow up</button></div></article>
 <p class="hint">These are planned stops, not live location or confirmation of visitor permission.</p>
-</main><script>
+</main>
+<nav class="bottom-bar" aria-label="Route navigation"><div class="bottom-bar-inner"><button id="map-tab" type="button" disabled>Map<small>Coming soon</small></button></div></nav>
+<script>
 "use strict";
 const cards=Array.from(document.querySelectorAll("article[data-id]"));
 const labels={done:"Visited",skip:"Skip",follow:"Follow up"};
