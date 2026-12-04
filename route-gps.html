@@ -65,6 +65,21 @@ details[open] .details-chevron{transform:rotate(225deg)}
 .gps-mile{display:inline-block;white-space:nowrap;border:1px solid #b8cce4;border-radius:8px;background:#eff5ff;color:#194f92;padding:5px 8px;font-size:.82rem;font-weight:750;line-height:1.3;font-variant-numeric:tabular-nums}
 .gps-actions{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
 .gps-sorted-title{margin-top:22px}
+
+/* GPS-only visit status treatments. Text is always visible; color is redundant. */
+.visit-key{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.visit-status{--chip:#eef2f6;--chip-ink:#43546a;--chip-line:#bbc7d4;display:inline-block;max-width:100%;margin-top:6px;padding:3px 9px;border:1px solid var(--chip-line);border-radius:999px;background:var(--chip);color:var(--chip-ink);font-size:.76rem;font-weight:750;line-height:1.25;text-align:left;overflow-wrap:anywhere}
+.visit-key .visit-status{margin-top:0}
+main article[data-visit-status]{border-inline-start:5px solid var(--visit-line,#9aaabd);background:var(--visit-fill,#f8fafc)}
+main article[data-visit-status="done"]{--visit-line:#16834a;--visit-fill:#edf9f0}
+main article[data-visit-status="skip"]{--visit-line:#b83d3d;--visit-fill:#fff1f1}
+main article[data-visit-status="follow"]{--visit-line:#ab6804;--visit-fill:#fff7e1}
+.visit-status[data-kind="done"]{--chip:#d7f3e0;--chip-ink:#145630;--chip-line:#85c49d}
+.visit-status[data-kind="skip"]{--chip:#fce1e1;--chip-ink:#812828;--chip-line:#e1a0a0}
+.visit-status[data-kind="follow"]{--chip:#ffedb9;--chip-ink:#694000;--chip-line:#d9af58}
+.visit-status[data-kind="pinned"]{--chip:#e3edfb;--chip-ink:#1d497a;--chip-line:#9ab8df}
+.optimized li[data-list-status]{border-inline-start:4px solid #9aaabd;padding-inline-start:8px;margin-bottom:5px;border-radius:6px;background:#f8fafc}
+.optimized li[data-list-status="pinned"]{border-inline-start-color:#4874a8;background:#f0f6ff}
 </style></head>
 <body><main><header><p class="eyebrow" style="margin-bottom:10px;color:#a9e2d7;letter-spacing:.025em;text-transform:none">DS Digital Designs - Custom Lead Tracker</p><p class="eyebrow">Friday, Dec 4 · Route guide</p><h1>Today's route</h1><p>Tap Directions to open Apple Maps. Open a stop’s details to see what you can copy into a text.</p>
 <div class="timing"><span><strong>Before 2 PM:</strong> Bulls Gap · pin is town only</span><span><strong>Around 3 PM:</strong> Baileyton Drug Company · tentative</span></div></header>
@@ -73,7 +88,7 @@ details[open] .details-chevron{transform:rotate(225deg)}
 <li><div><h3>Engineered Motorsport Solutions</h3><p>4532 US-11W, Rogersville, TN 37857</p><p>Owners: Susan Ringley, Jessie Ringley, Ryan Martin</p></div><a class="directions" href="https://maps.apple.com/?daddr=4532%20US-11W%2C%20Rogersville%2C%20TN%2037857&amp;dirflg=d" aria-label="Navigate to Engineered Motorsport Solutions in Apple Maps">Apple Maps</a></li>
 <li><div><h3>U-Save Pharmacy</h3><p>4017 Hwy 66 S Ste 7, Rogersville, TN 37857</p><p>Reported owner: Elizabeth Smith · Reconfirm ownership</p></div><a class="directions" href="https://maps.apple.com/?daddr=4017%20Hwy%2066%20S%20Ste%207%2C%20Rogersville%2C%20TN%2037857&amp;dirflg=d" aria-label="Navigate to U-Save Pharmacy in Apple Maps">Apple Maps</a></li>
 <li><div><h3>Campbell’s Hometown Pharmacy</h3><p>272 Highway 11 E, Bulls Gap, TN 37711</p><p>Potential owner: Laura Campbell · Reconfirm ownership</p></div><a class="directions" href="https://maps.apple.com/?daddr=272%20Highway%2011%20E%2C%20Bulls%20Gap%2C%20TN%2037711&amp;dirflg=d" aria-label="Navigate to Campbell’s Hometown Pharmacy in Apple Maps">Apple Maps</a></li><li><div><h3><a href="#stop-18">Dr. B's Healthy Pets, LLC</a></h3><p>5276 Highway 11W, Rogersville, TN 37857</p><p>Rick Brotherton · Conditional lead; five eligible employees not confirmed</p></div><a class="directions" href="https://maps.apple.com/?daddr=5276%20Highway%2011W%2C%20Rogersville%2C%20TN%2037857&amp;dirflg=d" aria-label="Navigate to Dr. B's Healthy Pets in Apple Maps">Apple Maps</a></li></ol></details></section>
-<section class="gps-panel" aria-label="Live distance"><div class="gps-controls"><button type="button" class="primary" id="gps-start">Enable GPS</button><label><input type="checkbox" id="gps-sort" checked> Closest first</label></div><p id="gps-status" role="status">GPS off. Tap Enable GPS to calculate miles.</p><p>Estimated straight-line miles, not driving distance. Your GPS is calculated on this device; public business addresses are looked up with the US Census geocoder.</p></section><div class="tools"><p id="count" aria-live="polite">0 of 17 marked</p><button id="copy" class="primary" type="button">Copy Results</button></div>
+<section class="gps-panel" aria-label="Live distance"><div class="gps-controls"><button type="button" class="primary" id="gps-start">Enable GPS</button><label><input type="checkbox" id="gps-sort" checked> Closest first</label></div><p id="gps-status" role="status">GPS off. Tap Enable GPS to calculate miles.</p><p>Estimated straight-line miles, not driving distance. Your GPS is calculated on this device; public business addresses are looked up with the US Census geocoder.</p><ul class="visit-key" aria-label="Visit status colors"><li class="visit-status" data-kind="done">Visited</li><li class="visit-status" data-kind="skip">Skip</li><li class="visit-status" data-kind="follow">Follow up</li><li class="visit-status" data-kind="none">Not marked</li></ul></section><div class="tools"><p id="count" aria-live="polite">0 of 17 marked</p><button id="copy" class="primary" type="button">Copy Results</button></div>
 <p class="hint" id="storage">Statuses save on this device only. Tap a selected button again to clear it.</p>
 <p id="copy-message" role="status" aria-live="polite"></p>
 <section id="manual" hidden><strong>Press and hold the text to copy it.</strong><pre id="report" tabindex="0"></pre></section>
@@ -174,9 +189,31 @@ for(const c of cards){
  }
 }
 const count=document.getElementById("count"),message=document.getElementById("copy-message"),manual=document.getElementById("manual"),report=document.getElementById("report");
+const visitBadges=new Map();
+function addVisitBadge(parent,status,text){
+ const badge=document.createElement("span");
+ badge.className="visit-status";badge.dataset.kind=status;badge.textContent=text;
+ parent?.append(badge);return badge;
+}
+for(const card of cards){
+ const parent=card.querySelector(".stop-head > div");
+ visitBadges.set(card,addVisitBadge(parent,"none","Not marked"));
+}
+for(const item of document.querySelectorAll(".optimized li")){
+ const saved=Boolean(item.closest("#saved-next"));
+ item.dataset.listStatus=saved?"saved":"pinned";
+ addVisitBadge(item.querySelector("div"),item.dataset.listStatus,saved?"Saved for next time":"Pinned destination");
+}
 function render(){
- for(const c of cards)for(const b of c.querySelectorAll("button[data-status]"))b.setAttribute("aria-pressed",String(state[c.dataset.id]===b.dataset.status));
- for(const c of cards){const s=state[c.dataset.id];c.querySelector("[data-receipt-status]").textContent=(s==="skip"?"Skipped":labels[s])||"Not marked";}
+ for(const c of cards){
+  const s=state[c.dataset.id],kind=Object.hasOwn(labels,s)?s:"none";
+  c.dataset.visitStatus=kind;
+  const badge=visitBadges.get(c);
+  badge.dataset.kind=kind;
+  badge.textContent=(s==="skip"?"Skipped":labels[s])||"Not marked";
+  for(const b of c.querySelectorAll("button[data-status]"))b.setAttribute("aria-pressed",String(s===b.dataset.status));
+  c.querySelector("[data-receipt-status]").textContent=badge.textContent;
+ }
  count.textContent=Object.keys(state).length+" of "+cards.length+" marked";
 }
 for(const c of cards)for(const b of c.querySelectorAll("button[data-status]"))b.addEventListener("click",()=>{
